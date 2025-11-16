@@ -1,0 +1,31 @@
+<div class="container mt-4" *ngIf="cart">
+
+  <h2 class="text-center fw-bold mb-4">Cart Details (ID: {{ cart.id }})</h2>
+
+  <div class="card shadow p-4">
+    <h4 class="mb-3">Products</h4>
+
+    <div *ngFor="let item of cart.products" class="mb-4 border-bottom pb-3">
+
+      <p class="mb-1"><strong>Title:</strong> {{ item.title }}</p>
+
+      <p class="mb-1 text-primary">
+        <strong>Price:</strong> {{ item.price | currency:'INR' }}
+      </p>
+
+      <p class="mb-1 text-warning">
+        <strong>Discount:</strong>
+        {{ item.discountPercentage / 100 | percent }}
+      </p>
+
+      <p class="mb-1 text-success fw-semibold">
+        <strong>After Discount:</strong>
+        {{ item.price | discount:item.discountPercentage | currency:'INR' }}
+      </p>
+
+    </div>
+
+    <a routerLink="/carts" class="btn btn-secondary mt-3">Back to List</a>
+  </div>
+
+</div>

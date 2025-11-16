@@ -1,0 +1,25 @@
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4 fw-bold">Cart List</h2>
+  
+    <div class="row">
+      <div *ngFor="let cart of carts" class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title">Cart ID: {{ cart.id }}</h5>
+  
+            <p class="card-text text-success fw-semibold">
+              Total: {{ cart.total | currency:'INR' }}
+            </p>
+  
+            <a [routerLink]="['/carts', cart.id]"
+               class="btn btn-primary w-100">
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+  
